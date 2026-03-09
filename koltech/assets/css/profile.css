@@ -1,0 +1,63 @@
+.profile-card,
+.orders-card {
+  max-width: 980px;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+}
+
+.profile-card h1,
+.orders-card h2 {
+  color: #00ff88;
+  margin-bottom: 0.5rem;
+}
+
+.profile-subtitle {
+  color: #b0b0b0;
+  margin-bottom: 1.2rem;
+}
+
+.profile-info p {
+  margin-bottom: 0.5rem;
+}
+
+.orders-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.order-item {
+  border: 1px solid #2a2f36;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #0d1117;
+}
+
+.order-item h3 {
+  color: #00ff88;
+  margin-bottom: 0.8rem;
+}
+
+.order-item p {
+  margin-bottom: 0.4rem;
+  color: #d6d6d6;
+}
+
+.order-products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.order-products span {
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  color: #00ff88;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.empty-state {
+  color: #b0b0b0;
+}

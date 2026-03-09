@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koltech | Moj profil</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/profile.css">
+</head>
+<body>
+  <header class="gaming-header">
+    <div class="container">
+      <a href="../index.html" class="gaming-logo">
+        <img src="../images/image.png" alt="KOLTECH Logo" class="logo-icon">
+        KOLTECH
+      </a>
+      <nav class="gaming-nav">
+        <a href="../index.html">Početna</a>
+        <a href="shop.html">Prodavnica</a>
+        <a href="chatbot.html">AI Asistent</a>
+        <a href="cart.html" class="cart-link">
+          Korpa
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+        <button class="btn-primary" onclick="window.location.href='register.html'">Prijavi se</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="gaming-card profile-card">
+      <h1>Moj profil</h1>
+      <p class="profile-subtitle">Pregled naloga i istorije porudžbina</p>
+      <div id="profile-info" class="profile-info"></div>
+    </section>
+
+    <section class="gaming-card orders-card">
+      <h2>Moje porudžbine</h2>
+      <div id="orders-list" class="orders-list"></div>
+    </section>
+  </main>
+
+  <footer class="gaming-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Koltech</h3>
+          <ul>
+            <li><a href="#">O nama</a></li>
+            <li><a href="shop.html">Prodavnica</a></li>
+            <li><a href="chatbot.html">AI Asistent</a></li>
+            <li><a href="#">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Podrška</h3>
+          <ul>
+            <li><a href="#">Često pitanja</a></li>
+            <li><a href="#">Garancija</a></li>
+            <li><a href="#">Povraćaj sredstava</a></li>
+            <li><a href="#">Reklamacije</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Kategorije</h3>
+          <ul>
+            <li><a href="shop.html">Računari</a></li>
+            <li><a href="shop.html">Komponente</a></li>
+            <li><a href="shop.html">Periferije</a></li>
+            <li><a href="shop.html">Konzole</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pratite nas</h3>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Koltech. Sva prava zadržana. | Gaming oprema i AI asistent.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function updateUserProfileNav() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const loginButton = document.querySelector('.btn-primary');
+      const nav = document.querySelector('.gaming-nav');
+      let logoutButton = document.getElementById('nav-logout-btn');
+
+      if (user && loginButton) {
+        loginButton.textContent = 'Dobrodošli, ' + user.name;
+        loginButton.onclick = function() {
+          window.location.href = 'profile.html';
+        };
+        loginButton.style.cursor = 'pointer';
+
+        if (!logoutButton && nav) {
+          logoutButton = document.createElement('button');
+          logoutButton.id = 'nav-logout-btn';
+          logoutButton.className = 'btn-primary btn-logout';
+          nav.appendChild(logoutButton);
+        }
+
+        if (logoutButton) {
+          logoutButton.textContent = 'Log out';
+          logoutButton.onclick = function() {
+            localStorage.removeItem('user');
+            alert('Uspešno ste se odjavili.');
+            window.location.href = 'register.html';
+          };
+        }
+      } else if (loginButton) {
+        loginButton.textContent = 'Prijavi se';
+        loginButton.onclick = function() {
+          window.location.href = 'register.html';
+        };
+        if (logoutButton) {
+          logoutButton.remove();
+        }
+      }
+    }
+
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const badge = document.getElementById('cart-badge');
+      if (badge && cart.length > 0) {
+        badge.textContent = cart.length;
+        badge.classList.add('show');
+      }
+    }
+
+    function renderProfileData() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (!user) {
+        window.location.href = 'register.html';
+        return;
+      }
+
+      const profileInfo = document.getElementById('profile-info');
+      profileInfo.innerHTML = `
+        <p><strong>Ime:</strong> ${user.name || '-'}</p>
+        <p><strong>Email:</strong> ${user.email || '-'}</p>
+      `;
+
+      const allOrders = JSON.parse(localStorage.getItem('orders')) || [];
+      const userOrders = allOrders.filter(order => order.user && order.user.email === user.email);
+      const ordersList = document.getElementById('orders-list');
+
+      if (userOrders.length === 0) {
+        ordersList.innerHTML = '<p class="empty-state">Nemate porudžbine za sada.</p>';
+        return;
+      }
+
+      ordersList.innerHTML = '';
+      userOrders.slice().reverse().forEach((order, index) => {
+        const items = order.cart || [];
+        const total = items.reduce((sum, item) => sum + parseInt((item.price || '').replace(/[^0-9]/g, ''), 10), 0);
+        const date = new Date(order.date).toLocaleString('sr-RS');
+
+        const orderCard = document.createElement('article');
+        orderCard.className = 'order-item';
+        orderCard.innerHTML = `
+          <h3>Porudžbina #${userOrders.length - index}</h3>
+          <p><strong>Datum:</strong> ${date}</p>
+          <p><strong>Adresa:</strong> ${order.shipping?.address || '-'}, ${order.shipping?.city || '-'}</p>
+          <p><strong>Telefon:</strong> ${order.shipping?.phone || '-'}</p>
+          <p><strong>Ukupno stavki:</strong> ${items.length}</p>
+          <p><strong>Ukupna cena:</strong> ${total.toLocaleString('sr-RS')} RSD</p>
+          <div class="order-products">
+            ${items.map(item => `<span>${item.name}</span>`).join('')}
+          </div>
+        `;
+        ordersList.appendChild(orderCard);
+      });
+    }
+
+    updateUserProfileNav();
+    updateCartBadge();
+    renderProfileData();
+  </script>
+</body>
+</html>

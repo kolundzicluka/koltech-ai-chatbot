@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koltech | Prodavnica</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/recommendations.css">
+</head>
+<body>
+  <header class="gaming-header">
+    <div class="container">
+      <a href="../index.html" class="gaming-logo">
+        <img src="../images/image.png" alt="KOLTECH Logo" class="logo-icon">
+        KOLTECH
+      </a>
+      <nav class="gaming-nav">
+        <a href="../index.html">Početna</a>
+        <a href="shop.html" class="active">Prodavnica</a>
+        <a href="chatbot.html">AI Asistent</a>
+        <a href="cart.html" class="cart-link">
+          Korpa
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+        <button class="btn-primary" onclick="window.location.href='register.html'">Prijavi se</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="card page-intro">
+      <p class="eyebrow">Gaming e-prodavnica</p>
+      <h1>Katalog gaming opreme</h1>
+      <p>Pregledaj opremu ili aktiviraj chatbot asistenta za personalizovan izbor proizvoda.</p>
+    </section>
+
+    <section class="card filters">
+      <h2>Pretraga i filteri</h2>
+      <form class="filter-grid">
+        <label>
+          Pretraga
+          <input type="text" id="search-input" placeholder="Unesi naziv proizvoda...">
+        </label>
+        <label>
+          Kategorija
+          <select id="category-filter">
+            <option value="all">Sve kategorije</option>
+            <option value="gpu">Grafičke karte</option>
+            <option value="cpu">Procesori</option>
+            <option value="monitor">Monitori</option>
+            <option value="peripheral">Periferije</option>
+            <option value="pc">Računari</option>
+            <option value="component">Komponente</option>
+          </select>
+        </label>
+        <label>
+          Cenovni rang
+          <select id="price-filter">
+            <option value="all">Svi rangovi</option>
+            <option value="0-30000">Do 30.000 RSD</option>
+            <option value="30000-60000">30.000 - 60.000 RSD</option>
+            <option value="60000-100000">60.000 - 100.000 RSD</option>
+            <option value="100000-999999">Preko 100.000 RSD</option>
+          </select>
+        </label>
+      </form>
+    </section>
+
+    <section class="product-grid" id="product-grid">
+      <article class="gaming-card product-card" data-category="gpu" data-price="79990" data-name="RTX 4070 Super">
+        <span class="discount-badge">-12%</span>
+        <div class="product-image">
+          <img src="../images/graficka.png" alt="RTX 4070 Super">
+        </div>
+        <h3>RTX 4070 Super</h3>
+        <span class="brand">NVIDIA</span>
+        <div class="price-row">
+          <span class="old-price">89.990 RSD</span>
+          <span class="price">79.990 RSD</span>
+        </div>
+        <div class="actions">
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card" data-category="cpu" data-price="42990" data-name="Ryzen 7 7800X3D">
+        <div class="product-image">
+          <img src="../images/ryzen7.png" alt="Ryzen 7 7800X3D">
+        </div>
+        <h3>Ryzen 7 7800X3D</h3>
+        <span class="brand">AMD</span>
+        <div class="price-row">
+          <span class="price">42.990 RSD</span>
+        </div>
+        <div class="actions">
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card" data-category="monitor" data-price="31990" data-name="LG 27 QHD 165Hz Monitor">
+        <span class="discount-badge">-19%</span>
+        <div class="product-image">
+          <img src="../images/monitor.png" alt="Gaming Monitor">
+        </div>
+        <h3>LG 27" QHD 165Hz Monitor</h3>
+        <span class="brand">LG</span>
+        <div class="price-row">
+          <span class="old-price">38.990 RSD</span>
+          <span class="price">31.990 RSD</span>
+        </div>
+        <div class="actions">
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card" data-category="peripheral" data-price="24990" data-name="Razer BlackWidow V4 Pro">
+        <div class="product-image">
+          <img src="../images/tastatura.png" alt="Razer BlackWidow">
+        </div>
+        <h3>Razer BlackWidow V4 Pro</h3>
+        <span class="brand">Razer</span>
+        <div class="price-row">
+          <span class="price">24.990 RSD</span>
+        </div>
+        <div class="actions">
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card" data-category="pc" data-price="134990" data-name="Predator Orion 5000">
+        <span class="discount-badge">-25%</span>
+        <div class="product-image">
+          <img src="../images/komp.png" alt="Gaming PC">
+        </div>
+        <h3>Predator Orion 5000</h3>
+        <span class="brand">Acer</span>
+        <div class="price-row">
+          <span class="old-price">179.990 RSD</span>
+          <span class="price">134.990 RSD</span>
+        </div>
+        <div class="actions">
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card" data-category="peripheral" data-price="14490" data-name="HyperX Cloud III Wireless">
+        <span class="discount-badge">-15%</span>
+        <div class="product-image">
+          <img src="../images/slusalice.png" alt="Gaming Headset">
+        </div>
+        <h3>HyperX Cloud III Wireless</h3>
+        <span class="brand">HyperX</span>
+        <div class="price-row">
+          <span class="old-price">16.990 RSD</span>
+          <span class="price">14.490 RSD</span>
+        </div>
+        <div class="actions">
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card" data-category="peripheral" data-price="11990" data-name="Logitech G Pro X Superlight">
+        <span class="discount-badge">-20%</span>
+        <div class="product-image">
+          <img src="../images/mis.png" alt="Gaming Mouse">
+        </div>
+        <h3>Logitech G Pro X Superlight</h3>
+        <span class="brand">Logitech</span>
+        <div class="price-row">
+          <span class="old-price">14.990 RSD</span>
+          <span class="price">11.990 RSD</span>
+        </div>
+        <div class="actions">
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card" data-category="component" data-price="24990" data-name="Samsung 990 PRO 2TB NVMe">
+        <span class="discount-badge">-15%</span>
+        <div class="product-image">
+          <img src="../images/ssd.png" alt="SSD">
+        </div>
+        <h3>Samsung 990 PRO 2TB NVMe</h3>
+        <span class="brand">Samsung</span>
+        <div class="price-row">
+          <span class="old-price">29.400 RSD</span>
+          <span class="price">24.990 RSD</span>
+        </div>
+        <div class="actions">
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="gaming-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Koltech</h3>
+          <ul>
+            <li><a href="#">O nama</a></li>
+            <li><a href="shop.html">Prodavnica</a></li>
+            <li><a href="chatbot.html">AI Asistent</a></li>
+            <li><a href="#">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Podrška</h3>
+          <ul>
+            <li><a href="#">Često pitanja</a></li>
+            <li><a href="#">Garancija</a></li>
+            <li><a href="#">Povraćaj sredstava</a></li>
+            <li><a href="#">Reklamacije</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Kategorije</h3>
+          <ul>
+            <li><a href="shop.html">Računari</a></li>
+            <li><a href="shop.html">Komponente</a></li>
+            <li><a href="shop.html">Periferije</a></li>
+            <li><a href="shop.html">Konzole</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pratite nas</h3>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Koltech. Sva prava zadržana. | Gaming oprema i AI asistent.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Funkcionalnost dodavanja u korpu
+    document.addEventListener('DOMContentLoaded', function() {
+      const productCards = document.querySelectorAll('.product-card');
+      
+      productCards.forEach(card => {
+        const addButton = card.querySelector('.actions .btn:not(.btn-outline)');
+        if (addButton) {
+          addButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const name = card.querySelector('h3').textContent;
+            const brand = card.querySelector('.brand').textContent;
+            const priceElement = card.querySelector('.price-row .price');
+            const price = priceElement.textContent;
+            const image = card.querySelector('.product-image img').src;
+            
+            const product = { name, brand, price, image };
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(product);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            updateCartBadge();
+            alert('Proizvod je dodat u korpu!');
+          });
+        }
+      });
+    });
+
+    // Ažuriranje brojača korpe
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const badge = document.getElementById('cart-badge');
+      
+      if (badge) {
+        if (cart.length > 0) {
+          badge.textContent = cart.length;
+          badge.classList.add('show');
+        } else {
+          badge.classList.remove('show');
+        }
+      }
+    }
+
+    // Provera da li je korisnik prijavljen i ažuriranje header-a
+    function updateUserProfile() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const loginButton = document.querySelector('.btn-primary');
+      const nav = document.querySelector('.gaming-nav');
+      let logoutButton = document.getElementById('nav-logout-btn');
+      
+      if (user && loginButton) {
+        loginButton.textContent = 'Dobrodošli, ' + user.name;
+        loginButton.onclick = function() {
+          window.location.href = 'profile.html';
+        };
+        loginButton.style.cursor = 'pointer';
+
+        if (!logoutButton && nav) {
+          logoutButton = document.createElement('button');
+          logoutButton.id = 'nav-logout-btn';
+          logoutButton.className = 'btn-primary btn-logout';
+          nav.appendChild(logoutButton);
+        }
+
+        if (logoutButton) {
+          logoutButton.textContent = 'Log out';
+          logoutButton.onclick = function() {
+            localStorage.removeItem('user');
+            alert('Uspešno ste se odjavili.');
+            window.location.reload();
+          };
+        }
+      } else if (loginButton) {
+        loginButton.textContent = 'Prijavi se';
+        loginButton.onclick = function() {
+          window.location.href = 'register.html';
+        };
+        loginButton.style.cursor = 'pointer';
+        if (logoutButton) {
+          logoutButton.remove();
+        }
+      }
+    }
+    updateUserProfile();
+    updateCartBadge();
+
+    // Funkcionalnost filtera
+    function applyFilters() {
+      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+      const categoryFilter = document.getElementById('category-filter').value;
+      const priceFilter = document.getElementById('price-filter').value;
+      const products = document.querySelectorAll('.product-card');
+      
+      let visibleCount = 0;
+      
+      products.forEach(product => {
+        const productName = product.dataset.name.toLowerCase();
+        const productCategory = product.dataset.category;
+        const productPrice = parseInt(product.dataset.price);
+        
+        let showProduct = true;
+        
+        // Filter pretrage
+        if (searchTerm && !productName.includes(searchTerm)) {
+          showProduct = false;
+        }
+        
+        // Filter kategorije
+        if (categoryFilter !== 'all' && productCategory !== categoryFilter) {
+          showProduct = false;
+        }
+        
+        // Filter cene
+        if (priceFilter !== 'all') {
+          const [min, max] = priceFilter.split('-').map(Number);
+          if (productPrice < min || productPrice > max) {
+            showProduct = false;
+          }
+        }
+        
+        if (showProduct) {
+          product.style.display = 'block';
+          visibleCount++;
+        } else {
+          product.style.display = 'none';
+        }
+      });
+      
+      // Prikaži poruku ako nema pronađenih proizvoda
+      const productGrid = document.getElementById('product-grid');
+      let noResultsMsg = document.getElementById('no-results');
+      
+      if (visibleCount === 0) {
+        if (!noResultsMsg) {
+          noResultsMsg = document.createElement('p');
+          noResultsMsg.id = 'no-results';
+          noResultsMsg.style.cssText = 'grid-column: 1 / -1; text-align: center; color: #b0b0b0; padding: 2rem;';
+          noResultsMsg.textContent = 'Nema proizvoda koji odgovaraju kriterijumima.';
+          productGrid.appendChild(noResultsMsg);
+        }
+      } else if (noResultsMsg) {
+        noResultsMsg.remove();
+      }
+    }
+
+    // Pretraga u realnom vremenu
+    document.getElementById('search-input').addEventListener('input', applyFilters);
+    document.getElementById('category-filter').addEventListener('change', applyFilters);
+    document.getElementById('price-filter').addEventListener('change', applyFilters);
+  </script>
+</body>
+</html>

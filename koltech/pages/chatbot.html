@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koltech | AI Chatbot</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/chatbot.css">
+</head>
+<body>
+  <header class="gaming-header">
+    <div class="container">
+      <a href="../index.html" class="gaming-logo">
+        <img src="../images/image.png" alt="KOLTECH Logo" class="logo-icon">
+        KOLTECH
+      </a>
+      <nav class="gaming-nav">
+        <a href="../index.html">Početna</a>
+        <a href="shop.html">Prodavnica</a>
+        <a href="chatbot.html" class="active">AI Asistent</a>
+        <a href="cart.html" class="cart-link">
+          Korpa
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+        <button class="btn-primary" onclick="window.location.href='register.html'">Prijavi se</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="card page-intro">
+      <p class="eyebrow">Lični shopping asistent</p>
+      <h1>AI Chatbot za kupovinu gaming opreme</h1>
+      <p>Razgovaraj sa AI asistentom i dobij personalizovane preporuke proizvoda.</p>
+    </section>
+
+    <section class="chat-container">
+      <div class="chat-box">
+        <div class="chat-messages" id="chat-messages">
+          <div class="message ai">
+            <div class="message-content">
+              <strong>Koltech AI</strong>
+              <p>Zdravo! 👋 Ja sam Koltech AI asistent. Mogu da ti pomognem da pronađeš savršenu gaming opremu!</p>
+              <p>Reci mi šta te interesuje - možeš pitati o grafičkim kartama, procesorima, monitorima, periferijama ili kompletnim PC konfiguracijama. Takođe možeš navesti svoj budžet ili tipove igara koje igraš.</p>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="user-input" placeholder="Upiši svoju poruku..." />
+          <button class="btn" id="send-btn" onclick="sendMessage()">Pošalji</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gaming-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Koltech</h3>
+          <ul>
+            <li><a href="#">O nama</a></li>
+            <li><a href="shop.html">Prodavnica</a></li>
+            <li><a href="chatbot.html">AI Asistent</a></li>
+            <li><a href="#">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Podrška</h3>
+          <ul>
+            <li><a href="#">Često pitanja</a></li>
+            <li><a href="#">Garancija</a></li>
+            <li><a href="#">Povraćaj sredstava</a></li>
+            <li><a href="#">Reklamacije</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Kategorije</h3>
+          <ul>
+            <li><a href="shop.html">Računari</a></li>
+            <li><a href="shop.html">Komponente</a></li>
+            <li><a href="shop.html">Periferije</a></li>
+            <li><a href="shop.html">Konzole</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pratite nas</h3>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Koltech. Sva prava zadržana. | Gaming oprema i AI asistent.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Baza proizvoda
+    const products = [
+      {
+        name: 'RTX 4070 Super',
+        brand: 'NVIDIA',
+        price: '79.990 RSD',
+        image: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=280&h=280&fit=crop',
+        category: 'gpu',
+        keywords: ['grafička', 'gpu', 'nvidia', 'rtx', '4070', 'gaming', 'fps']
+      },
+      {
+        name: 'Ryzen 7 7800X3D',
+        brand: 'AMD',
+        price: '42.990 RSD',
+        image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=280&h=280&fit=crop',
+        category: 'cpu',
+        keywords: ['procesor', 'cpu', 'amd', 'ryzen', '7800x3d', 'gaming']
+      },
+      {
+        name: 'LG 27" QHD 165Hz Monitor',
+        brand: 'LG',
+        price: '31.990 RSD',
+        image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=280&h=280&fit=crop',
+        category: 'monitor',
+        keywords: ['monitor', 'ekran', '165hz', 'qhd', '1440p', 'lg']
+      },
+      {
+        name: 'Razer BlackWidow V4 Pro',
+        brand: 'Razer',
+        price: '24.990 RSD',
+        image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?w=280&h=280&fit=crop',
+        category: 'peripheral',
+        keywords: ['tastatura', 'keyboard', 'razer', 'mehanička', 'periferija']
+      },
+      {
+        name: 'Predator Orion 5000',
+        brand: 'Acer',
+        price: '134.990 RSD',
+        image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=280&h=280&fit=crop',
+        category: 'pc',
+        keywords: ['pc', 'računar', 'kompjuter', 'acer', 'predator', 'gaming']
+      },
+      {
+        name: 'HyperX Cloud III Wireless',
+        brand: 'HyperX',
+        price: '14.490 RSD',
+        image: 'https://images.unsplash.com/photo-1599669454699-248893623440?w=280&h=280&fit=crop',
+        category: 'peripheral',
+        keywords: ['slušalice', 'headset', 'hyperx', 'wireless', 'periferija']
+      },
+      {
+        name: 'Logitech G Pro X Superlight',
+        brand: 'Logitech',
+        price: '11.990 RSD',
+        image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=280&h=280&fit=crop',
+        category: 'peripheral',
+        keywords: ['miš', 'mouse', 'logitech', 'wireless', 'fps', 'periferija']
+      },
+      {
+        name: 'Samsung 990 PRO 2TB NVMe',
+        brand: 'Samsung',
+        price: '24.990 RSD',
+        image: 'https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=280&h=280&fit=crop',
+        category: 'component',
+        keywords: ['ssd', 'storage', 'samsung', 'nvme', 'disk', 'memorija']
+      }
+    ];
+
+    // Dodavanje poruke u chat
+    function addMessage(text, isUser, productData = null) {
+      const chatMessages = document.getElementById('chat-messages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = isUser ? 'message user' : 'message ai';
+      
+      let content = `
+        <div class="message-content">
+          <strong>${isUser ? 'Ti' : 'Koltech AI'}</strong>
+          <p>${text}</p>
+      `;
+      
+      if (productData) {
+        content += `
+          <div class="product-recommendation">
+            <img src="${productData.image}" alt="${productData.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 6px;">
+            <div style="flex: 1;">
+              <h4 style="margin: 0; color: #e0e0e0;">${productData.name}</h4>
+              <p style="margin: 0.2rem 0; color: #00ff88; font-size: 0.85rem;">${productData.brand}</p>
+              <p style="margin: 0.2rem 0; color: #e0e0e0; font-weight: bold;">${productData.price}</p>
+            </div>
+            <button class="btn" style="align-self: center;" onclick="addToCartFromChat('${productData.name}', '${productData.brand}', '${productData.price}', '${productData.image}')">Dodaj u korpu</button>
+          </div>
+        `;
+      }
+      
+      content += '</div>';
+      messageDiv.innerHTML = content;
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function toNumber(priceText) {
+      return parseInt(priceText.replace(/[^0-9]/g, ''), 10);
+    }
+
+    function parseBudgetFromMessage(msg) {
+      const euroMatch = msg.match(/(\d{2,5})\s*(e|eur|eura|evra|evro|€)/i);
+      if (euroMatch) {
+        return parseInt(euroMatch[1], 10) * 117;
+      }
+
+      const rsdMatch = msg.match(/(\d{2,6}(?:[\.,]\d{3})?)\s*(rsd|din|dinara)?/i);
+      if (!rsdMatch) {
+        return null;
+      }
+
+      const cleaned = rsdMatch[1].replace(/[\.,]/g, '');
+      const budget = parseInt(cleaned, 10);
+      return Number.isNaN(budget) ? null : budget;
+    }
+
+    function detectPurpose(msg) {
+      if (/gaming|fps|esports|valorant|cs2|csgo|fortnite|warzone|igr(e|a)/i.test(msg)) return 'gaming';
+      if (/multimedija|film|netflix|youtube|montaža|obrada|video|muzika|stream/i.test(msg)) return 'multimedia';
+      if (/posao|office|programiranje|kodiranje|rad/i.test(msg)) return 'work';
+      return 'general';
+    }
+
+    function recommendByBudgetAndPurpose(budget, purpose) {
+      const all = products.map((p) => ({ ...p, priceNum: toNumber(p.price) }));
+      const withinBudget = budget ? all.filter((p) => p.priceNum <= budget) : all;
+
+      const purposePriority = {
+        gaming: ['pc', 'gpu', 'cpu', 'monitor', 'peripheral', 'component'],
+        multimedia: ['monitor', 'component', 'cpu', 'pc', 'peripheral', 'gpu'],
+        work: ['cpu', 'monitor', 'component', 'peripheral', 'pc', 'gpu'],
+        general: ['pc', 'monitor', 'cpu', 'peripheral', 'gpu', 'component']
+      };
+
+      const source = withinBudget.length ? withinBudget : all;
+      const priorities = purposePriority[purpose] || purposePriority.general;
+      source.sort((a, b) => priorities.indexOf(a.category) - priorities.indexOf(b.category) || b.priceNum - a.priceNum);
+
+      return source[0];
+    }
+
+    // Logika AI odgovora
+    function getAIResponse(userMessage) {
+      const msg = userMessage.toLowerCase();
+      const budget = parseBudgetFromMessage(msg);
+      const purpose = detectPurpose(msg);
+
+      if (msg.includes('zdravo') || msg.includes('cao') || msg.includes('ćao') || msg.includes('hej') || msg.includes('hello')) {
+        return { text: 'Zdravo! Piši mi slobodno kao čoveku 🙂 Npr: "imam 700 evra za gaming" ili "treba mi monitor za multimediju".' };
+      }
+
+      if ((msg.includes('budžet') || msg.includes('budzet') || msg.includes('imam') || msg.includes('raspolažem') || msg.includes('raspolazem')) && budget) {
+        const recommended = recommendByBudgetAndPurpose(budget, purpose);
+        if (!recommended) {
+          return { text: 'Za taj budžet trenutno nemamo proizvod u ponudi. Predložiću ti najbližu opciju ako malo povećaš budžet.' };
+        }
+        return {
+          text: `Na osnovu budžeta od oko ${budget.toLocaleString('sr-RS')} RSD i namene (${purpose}), preporučujem ovaj proizvod kao najbolji odnos cene i performansi:`,
+          product: recommended
+        };
+      }
+
+      if (msg.includes('najjeftin') || msg.includes('najpovoljn')) {
+        const cheapest = [...products].sort((a, b) => toNumber(a.price) - toNumber(b.price))[0];
+        return {
+          text: 'Najpovoljnija opcija trenutno u ponudi je:',
+          product: cheapest
+        };
+      }
+
+      if (msg.includes('najjači') || msg.includes('najjaci') || msg.includes('najbolji') || msg.includes('najskuplji')) {
+        const strongest = products.find((p) => p.category === 'pc') || [...products].sort((a, b) => toNumber(b.price) - toNumber(a.price))[0];
+        return {
+          text: 'Ako želiš top performanse bez kompromisa, preporuka je:',
+          product: strongest
+        };
+      }
+
+      if (/gaming|fps|esports|valorant|cs2|warzone/i.test(msg)) {
+        const gpu = products.find((p) => p.category === 'gpu');
+        return {
+          text: 'Za gaming prioritet su GPU i monitor. Krenuo bih od ove opcije:',
+          product: gpu
+        };
+      }
+
+      if (/multimedija|film|netflix|youtube|video|montaža|montaza/i.test(msg)) {
+        const monitor = products.find((p) => p.category === 'monitor');
+        return {
+          text: 'Za multimediju je kvalitetan monitor najvažniji. Preporuka:',
+          product: monitor
+        };
+      }
+
+      if (/programiranje|office|posao|rad/i.test(msg)) {
+        const cpu = products.find((p) => p.category === 'cpu');
+        return {
+          text: 'Za posao i svakodnevni rad bitan je stabilan i jak procesor. Predlog:',
+          product: cpu
+        };
+      }
+
+      if (/grafička|graficka|gpu|rtx|nvidia/i.test(msg)) {
+        const gpu = products.find((p) => p.category === 'gpu');
+        return { text: 'Preporučujem RTX 4070 Super za visoke performanse u igrama.', product: gpu };
+      }
+
+      if (/procesor|cpu|ryzen|amd/i.test(msg)) {
+        const cpu = products.find((p) => p.category === 'cpu');
+        return { text: 'Ryzen 7 7800X3D je odličan izbor za gaming i multitasking.', product: cpu };
+      }
+
+      if (/monitor|ekran|165hz|144hz|1440p|qhd/i.test(msg)) {
+        const monitor = products.find((p) => p.category === 'monitor');
+        return { text: 'LG 27" QHD 165Hz je sjajan balans kvaliteta slike i brzine.', product: monitor };
+      }
+
+      if (/tastatura|keyboard|razer|mehanič|mehanic/i.test(msg)) {
+        const keyboard = products.find((p) => p.name.includes('Razer'));
+        return { text: 'Ako želiš premium tastaturu, ova je provereno dobra:', product: keyboard };
+      }
+
+      if (/miš|mis|mouse|logitech/i.test(msg)) {
+        const mouse = products.find((p) => p.name.includes('Logitech'));
+        return { text: 'Za preciznost i brzinu reakcije preporučujem:', product: mouse };
+      }
+
+      if (/slušalice|slusalice|headset|hyperx/i.test(msg)) {
+        const headset = products.find((p) => p.name.includes('HyperX'));
+        return { text: 'Za zvuk i udobnost tokom dužih sesija preporuka je:', product: headset };
+      }
+
+      if (/ssd|disk|storage|memorija|nvme|samsung/i.test(msg)) {
+        const ssd = products.find((p) => p.category === 'component');
+        return { text: 'Ako želiš brzo učitavanje sistema i igara, uzmi:', product: ssd };
+      }
+
+      if (/pomoć|pomoc|šta znaš|sta znas|šta možeš|sta mozes|kako radi/i.test(msg)) {
+        return {
+          text: 'Mogu da prepoznam:\n• budžet (npr. 50000 rsd ili 700 evra)\n• namenu (gaming, multimedija, posao)\n• tip proizvoda (gpu, cpu, monitor, miš, tastatura, slušalice, ssd, pc)\n• pitanja tipa najjeftinije/najbolje\n\nNapiši: "imam 800 evra za gaming setup" i daću ti konkretan predlog.'
+        };
+      }
+
+      if (msg.includes('hvala') || msg.includes('fala') || msg.includes('tenks') || msg.includes('thanks')) {
+        return { text: 'Nema na čemu! Ako hoćeš, napiši budžet + namenu i odmah ti biram najbolji proizvod.' };
+      }
+
+      return {
+        text: 'Mogu da pomognem mnogo preciznije ako napišeš budžet i namenu. Primer: "imam 600 evra za multimediju" ili "treba mi gejming miš do 15000 rsd".'
+      };
+    }
+
+    // Slanje poruke
+    function sendMessage() {
+      const input = document.getElementById('user-input');
+      const message = input.value.trim();
+      
+      if (!message) return;
+      
+      // Dodavanje korisničke poruke
+      addMessage(message, true);
+      input.value = '';
+      
+      // Prikaz indikatora kucanja
+      setTimeout(() => {
+        const response = getAIResponse(message);
+        addMessage(response.text, false, response.product);
+      }, 800);
+    }
+
+    // Enter taster za slanje
+    document.getElementById('user-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    // Dodavanje u korpu iz chata
+    function addToCartFromChat(name, brand, price, image) {
+      const product = { name, brand, price, image };
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push(product);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartBadge();
+      alert('Proizvod je dodat u korpu!');
+    }
+
+    // Provera da li je korisnik prijavljen i ažuriranje header-a
+    function updateUserProfile() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const loginButton = document.querySelector('.btn-primary');
+      const nav = document.querySelector('.gaming-nav');
+      let logoutButton = document.getElementById('nav-logout-btn');
+      
+      if (user && loginButton) {
+        loginButton.textContent = 'Dobrodošli, ' + user.name;
+        loginButton.onclick = function() {
+          window.location.href = 'profile.html';
+        };
+        loginButton.style.cursor = 'pointer';
+
+        if (!logoutButton && nav) {
+          logoutButton = document.createElement('button');
+          logoutButton.id = 'nav-logout-btn';
+          logoutButton.className = 'btn-primary btn-logout';
+          nav.appendChild(logoutButton);
+        }
+
+        if (logoutButton) {
+          logoutButton.textContent = 'Log out';
+          logoutButton.onclick = function() {
+            localStorage.removeItem('user');
+            alert('Uspešno ste se odjavili.');
+            window.location.reload();
+          };
+        }
+      } else if (loginButton) {
+        loginButton.textContent = 'Prijavi se';
+        loginButton.onclick = function() {
+          window.location.href = 'register.html';
+        };
+        loginButton.style.cursor = 'pointer';
+        if (logoutButton) {
+          logoutButton.remove();
+        }
+      }
+    }
+
+    // Ažuriranje brojača korpe
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const badge = document.getElementById('cart-badge');
+      
+      if (badge) {
+        if (cart.length > 0) {
+          badge.textContent = cart.length;
+          badge.classList.add('show');
+        } else {
+          badge.classList.remove('show');
+        }
+      }
+    }
+
+    updateUserProfile();
+    updateCartBadge();
+  </script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koltech | Registracija</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/register.css">
+</head>
+<body>
+  <header class="gaming-header">
+    <div class="container">
+      <a href="../index.html" class="gaming-logo">
+        <img src="../images/image.png" alt="KOLTECH Logo" class="logo-icon">
+        KOLTECH
+      </a>
+      <nav class="gaming-nav">
+        <a href="../index.html">Početna</a>
+        <a href="shop.html">Prodavnica</a>
+        <a href="chatbot.html">AI Asistent</a>
+        <a href="cart.html" class="cart-link">
+          Korpa
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+        <button class="btn-primary" onclick="window.location.href='register.html'">Prijavi se</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="gaming-card register-card">
+      <p class="eyebrow">Bezbedna autentifikacija</p>
+      <h1 id="form-title">Kreiraj Koltech nalog</h1>
+      <p id="form-description">Registruj se kako bi čuvao AI preporuke, korpu i istoriju kupovine.</p>
+
+      <div class="form-toggle">
+        <button class="toggle-btn active" onclick="showRegister()">Registracija</button>
+        <button class="toggle-btn" onclick="showLogin()">Prijava</button>
+      </div>
+
+      <form class="register-form" id="register-form">
+        <label for="full-name">Ime i prezime</label>
+        <input id="full-name" type="text" placeholder="Unesi ime i prezime" required>
+
+        <label for="email">Email adresa</label>
+        <input id="email" type="email" placeholder="Unesi email" required>
+
+        <label for="password">Lozinka</label>
+        <input id="password" type="password" placeholder="Minimum 8 karaktera" required>
+
+        <label for="confirm-password">Potvrdi lozinku</label>
+        <input id="confirm-password" type="password" placeholder="Ponovi lozinku" required>
+
+        <button class="btn" type="submit">Kreiraj nalog</button>
+      </form>
+
+      <form class="register-form" id="login-form" style="display: none;">
+        <label for="login-email">Email adresa</label>
+        <input id="login-email" type="email" placeholder="Unesi email" required>
+
+        <label for="login-password">Lozinka</label>
+        <input id="login-password" type="password" placeholder="Unesi lozinku" required>
+
+        <button class="btn" type="submit">Prijavi se</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function showRegister() {
+      document.getElementById('register-form').style.display = 'flex';
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('form-title').textContent = 'Kreiraj Koltech nalog';
+      document.getElementById('form-description').textContent = 'Registruj se kako bi čuvao AI preporuke, korpu i istoriju kupovine.';
+      document.querySelectorAll('.toggle-btn')[0].classList.add('active');
+      document.querySelectorAll('.toggle-btn')[1].classList.remove('active');
+    }
+
+    function showLogin() {
+      document.getElementById('register-form').style.display = 'none';
+      document.getElementById('login-form').style.display = 'flex';
+      document.getElementById('form-title').textContent = 'Prijavi se na nalog';
+      document.getElementById('form-description').textContent = 'Pristupite svom nalogu i nastavi kupovinu.';
+      document.querySelectorAll('.toggle-btn')[0].classList.remove('active');
+      document.querySelectorAll('.toggle-btn')[1].classList.add('active');
+    }
+
+    function normalizeEmail(email) {
+      return (email || '').trim().toLowerCase();
+    }
+
+    function getUsers() {
+      let parsed;
+      try {
+        parsed = JSON.parse(localStorage.getItem('users'));
+      } catch (error) {
+        parsed = [];
+      }
+
+      if (Array.isArray(parsed)) {
+        return parsed.filter((u) => u && u.email && u.password).map((u) => ({
+          ...u,
+          email: normalizeEmail(u.email)
+        }));
+      }
+
+      if (parsed && typeof parsed === 'object' && parsed.email && parsed.password) {
+        return [{
+          ...parsed,
+          email: normalizeEmail(parsed.email)
+        }];
+      }
+
+      return [];
+    }
+
+    function saveUsers(users) {
+      const unique = [];
+      const seen = new Set();
+
+      users.forEach((u) => {
+        if (!u || !u.email || !u.password) return;
+        const email = normalizeEmail(u.email);
+        if (seen.has(email)) return;
+        seen.add(email);
+        unique.push({ ...u, email });
+      });
+
+      localStorage.setItem('users', JSON.stringify(unique));
+    }
+
+    function accountKey(email) {
+      return `account:${normalizeEmail(email)}`;
+    }
+
+    function saveAccountByEmail(user) {
+      if (!user || !user.email) return;
+      localStorage.setItem(accountKey(user.email), JSON.stringify({
+        ...user,
+        email: normalizeEmail(user.email)
+      }));
+    }
+
+    function getAccountByEmail(email) {
+      const raw = localStorage.getItem(accountKey(email));
+      if (!raw) return null;
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.email && parsed.password) {
+          return {
+            ...parsed,
+            email: normalizeEmail(parsed.email)
+          };
+        }
+      } catch (error) {
+        return null;
+      }
+
+      return null;
+    }
+
+    function initializeUsersStore() {
+      const users = getUsers();
+      const legacyUser = JSON.parse(localStorage.getItem('user'));
+
+      if (legacyUser && legacyUser.email && legacyUser.password) {
+        const legacyEmail = normalizeEmail(legacyUser.email);
+        const exists = users.some((u) => normalizeEmail(u.email) === legacyEmail);
+        if (!exists) {
+          users.push({
+            ...legacyUser,
+            email: legacyEmail
+          });
+          saveUsers(users);
+        }
+        saveAccountByEmail({
+          ...legacyUser,
+          email: legacyEmail
+        });
+      }
+    }
+
+    initializeUsersStore();
+
+    // Obrada registracije
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('full-name').value.trim();
+      const email = normalizeEmail(document.getElementById('email').value);
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+
+      if (password !== confirmPassword) {
+        alert('Lozinke se ne poklapaju!');
+        return;
+      }
+
+      const users = getUsers();
+      const existingUser = users.find((u) => normalizeEmail(u.email) === email);
+
+      if (existingUser) {
+        alert('Nalog već postoji. Molimo prijavite se sa postojećim podacima.');
+        showLogin();
+        document.getElementById('login-email').value = email;
+        return;
+      }
+
+      const newUser = { name, email, password };
+      users.push(newUser);
+      saveUsers(users);
+      saveAccountByEmail(newUser);
+      localStorage.setItem('user', JSON.stringify(newUser));
+
+      alert('Nalog uspešno kreiran!');
+      window.location.href = '../index.html';
+    });
+
+    // Obrada prijavljivanja
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = normalizeEmail(document.getElementById('login-email').value);
+      const password = document.getElementById('login-password').value;
+      const users = getUsers();
+      let user = users.find((u) => normalizeEmail(u.email) === email && String(u.password) === String(password));
+
+      if (!user) {
+        const fallbackUser = getAccountByEmail(email);
+        if (fallbackUser && String(fallbackUser.password) === String(password)) {
+          user = fallbackUser;
+          const mergedUsers = getUsers();
+          const exists = mergedUsers.some((u) => normalizeEmail(u.email) === email);
+          if (!exists) {
+            mergedUsers.push(user);
+            saveUsers(mergedUsers);
+          }
+        }
+      }
+
+      if (user) {
+        localStorage.setItem('user', JSON.stringify(user));
+        saveAccountByEmail(user);
+        alert('Uspešna prijava!');
+        window.location.href = '../index.html';
+      } else {
+        const legacyUser = JSON.parse(localStorage.getItem('user'));
+        if (legacyUser && normalizeEmail(legacyUser.email) === email && String(legacyUser.password) === String(password)) {
+          const mergedUsers = getUsers();
+          const exists = mergedUsers.some((u) => normalizeEmail(u.email) === email);
+          if (!exists) {
+            mergedUsers.push({
+              ...legacyUser,
+              email
+            });
+            saveUsers(mergedUsers);
+          }
+          localStorage.setItem('user', JSON.stringify({ ...legacyUser, email }));
+          saveAccountByEmail({ ...legacyUser, email });
+          alert('Uspešna prijava!');
+          window.location.href = '../index.html';
+          return;
+        }
+        alert('Pogrešni podaci!');
+      }
+    });
+
+    // Provera da li je korisnik prijavljen i ažuriranje header-a
+    function updateUserProfile() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const loginButton = document.querySelector('.btn-primary');
+      const nav = document.querySelector('.gaming-nav');
+      let logoutButton = document.getElementById('nav-logout-btn');
+
+      if (user && loginButton) {
+        loginButton.textContent = 'Dobrodošli, ' + user.name;
+        loginButton.onclick = function() {
+          window.location.href = 'profile.html';
+        };
+        loginButton.style.cursor = 'pointer';
+
+        if (!logoutButton && nav) {
+          logoutButton = document.createElement('button');
+          logoutButton.id = 'nav-logout-btn';
+          logoutButton.className = 'btn-primary btn-logout';
+          nav.appendChild(logoutButton);
+        }
+
+        if (logoutButton) {
+          logoutButton.textContent = 'Log out';
+          logoutButton.onclick = function() {
+            localStorage.removeItem('user');
+            alert('Uspešno ste se odjavili.');
+            window.location.reload();
+          };
+        }
+      } else if (loginButton) {
+        loginButton.textContent = 'Prijavi se';
+        loginButton.onclick = function() {
+          window.location.href = 'register.html';
+        };
+        loginButton.style.cursor = 'pointer';
+        if (logoutButton) {
+          logoutButton.remove();
+        }
+      }
+    }
+    updateUserProfile();
+
+    // Ažuriranje brojača korpe
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const badge = document.getElementById('cart-badge');
+      
+      if (badge) {
+        if (cart.length > 0) {
+          badge.textContent = cart.length;
+          badge.classList.add('show');
+        } else {
+          badge.classList.remove('show');
+        }
+      }
+    }
+    updateCartBadge();
+  </script>
+
+  <footer class="gaming-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Koltech</h3>
+          <ul>
+            <li><a href="#">O nama</a></li>
+            <li><a href="shop.html">Prodavnica</a></li>
+            <li><a href="chatbot.html">AI Asistent</a></li>
+            <li><a href="#">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Podrška</h3>
+          <ul>
+            <li><a href="#">Često pitanja</a></li>
+            <li><a href="#">Garancija</a></li>
+            <li><a href="#">Povraćaj sredstava</a></li>
+            <li><a href="#">Reklamacije</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Kategorije</h3>
+          <ul>
+            <li><a href="shop.html">Računari</a></li>
+            <li><a href="shop.html">Komponente</a></li>
+            <li><a href="shop.html">Periferije</a></li>
+            <li><a href="shop.html">Konzole</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pratite nas</h3>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Koltech. Sva prava zadržana. | Gaming oprema i AI asistent.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

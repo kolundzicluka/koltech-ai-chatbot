@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koltech | AI preporuke proizvoda</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/recommendations.css">
+</head>
+<body>
+  <header class="gaming-header">
+    <div class="container">
+      <a href="../index.html" class="gaming-logo">
+        <img src="../images/image.png" alt="KOLTECH Logo" class="logo-icon">
+        KOLTECH
+      </a>
+      <nav class="gaming-nav">
+        <a href="../index.html">Početna</a>
+        <a href="shop.html">Prodavnica</a>
+        <a href="chatbot.html">AI Asistent</a>
+        <a href="cart.html">Korpa</a>
+        <a href="recommendations.html" class="active">Preporuke</a>
+        <button class="btn-primary" onclick="window.location.href='register.html'">Prijavi se</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="card page-intro">
+      <p class="eyebrow">Personalizovane AI preporuke</p>
+      <h1>Proizvodi koje predlaže tvoj asistent</h1>
+      <p>Lista je personalizovana prema tvom budžetu, tipu igara i performansama koje želiš.</p>
+    </section>
+
+    <section class="card filters">
+      <h2>Pretraga i filtriranje ponude</h2>
+      <form class="filter-grid">
+        <label>
+          Pretraga
+          <input type="text" placeholder="Unesi naziv proizvoda...">
+        </label>
+        <label>
+          Kategorija
+          <select>
+            <option>Sve kategorije</option>
+            <option>Grafičke karte</option>
+            <option>Procesori</option>
+            <option>Monitori</option>
+            <option>Tastature</option>
+          </select>
+        </label>
+        <label>
+          Cenovni rang
+          <select>
+            <option>Svi rangovi</option>
+            <option>Do 200 €</option>
+            <option>200 € - 600 €</option>
+            <option>600 € - 1000 €</option>
+          </select>
+        </label>
+        <button type="button" class="btn">Primeni</button>
+      </form>
+    </section>
+
+    <section class="product-grid">
+      <article class="gaming-card product-card">
+        <span class="discount-badge">-12%</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=280&h=280&fit=crop" alt="RTX 4070 Super">
+        </div>
+        <h3>RTX 4070 Super</h3>
+        <span class="brand">NVIDIA</span>
+        <div class="price-row">
+          <span class="old-price">89.990 RSD</span>
+          <span class="price">79.990 RSD</span>
+        </div>
+        <p class="reason">Preporuka: idealan balans cene i performansi za tvoj profil.</p>
+        <div class="actions">
+          <a href="product.html" class="btn btn-outline">Detalji</a>
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=280&h=280&fit=crop" alt="Ryzen 7 7800X3D">
+        </div>
+        <h3>Ryzen 7 7800X3D</h3>
+        <span class="brand">AMD</span>
+        <div class="price-row">
+          <span class="price">42.990 RSD</span>
+        </div>
+        <p class="reason">Preporuka: maksimalno koristi potencijal grafičke karte.</p>
+        <div class="actions">
+          <a href="product.html" class="btn btn-outline">Detalji</a>
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card">
+        <span class="discount-badge">-19%</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=280&h=280&fit=crop" alt="Gaming Monitor">
+        </div>
+        <h3>LG 27" QHD 165Hz Monitor</h3>
+        <span class="brand">LG</span>
+        <div class="price-row">
+          <span class="old-price">38.990 RSD</span>
+          <span class="price">31.990 RSD</span>
+        </div>
+        <p class="reason">Preporuka: bolja vidljivost i preciznost u brzim igrama.</p>
+        <div class="actions">
+          <a href="product.html" class="btn btn-outline">Detalji</a>
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=280&h=280&fit=crop" alt="Razer BlackWidow">
+        </div>
+        <h3>Razer BlackWidow V4 Pro</h3>
+        <span class="brand">Razer</span>
+        <div class="price-row">
+          <span class="price">24.990 RSD</span>
+        </div>
+        <p class="reason">Preporuka: vrhunski switchevi za brže reakcije.</p>
+        <div class="actions">
+          <a href="product.html" class="btn btn-outline">Detalji</a>
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card">
+        <span class="discount-badge">-25%</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=280&h=280&fit=crop" alt="Gaming PC">
+        </div>
+        <h3>Predator Orion 5000</h3>
+        <span class="brand">Acer</span>
+        <div class="price-row">
+          <span class="old-price">179.990 RSD</span>
+          <span class="price">134.990 RSD</span>
+        </div>
+        <p class="reason">Preporuka: kompletno rešenje za vrhunski gaming.</p>
+        <div class="actions">
+          <a href="product.html" class="btn btn-outline">Detalji</a>
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card">
+        <span class="discount-badge">-15%</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1599669454699-248893623440?w=280&h=280&fit=crop" alt="Gaming Headset">
+        </div>
+        <h3>HyperX Cloud III Wireless</h3>
+        <span class="brand">HyperX</span>
+        <div class="price-row">
+          <span class="old-price">16.990 RSD</span>
+          <span class="price">14.490 RSD</span>
+        </div>
+        <p class="reason">Preporuka: odličan zvuk i udobnost za duge sesije.</p>
+        <div class="actions">
+          <a href="product.html" class="btn btn-outline">Detalji</a>
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card">
+        <span class="discount-badge">-20%</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=280&h=280&fit=crop" alt="Gaming Mouse">
+        </div>
+        <h3>Logitech G Pro X Superlight</h3>
+        <span class="brand">Logitech</span>
+        <div class="price-row">
+          <span class="old-price">14.990 RSD</span>
+          <span class="price">11.990 RSD</span>
+        </div>
+        <p class="reason">Preporuka: izuzetno lagan i precizan za FPS igre.</p>
+        <div class="actions">
+          <a href="product.html" class="btn btn-outline">Detalji</a>
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+
+      <article class="gaming-card product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=280&h=280&fit=crop" alt="SSD">
+        </div>
+        <h3>Samsung 990 PRO 2TB NVMe</h3>
+        <span class="brand">Samsung</span>
+        <div class="price-row">
+          <span class="price">24.990 RSD</span>
+        </div>
+        <p class="reason">Preporuka: brzo učitavanje i dovoljno prostora.</p>
+        <div class="actions">
+          <a href="product.html" class="btn btn-outline">Detalji</a>
+          <a href="cart.html" class="btn">Dodaj u korpu</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="gaming-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Koltech</h3>
+          <ul>
+            <li><a href="#">O nama</a></li>
+            <li><a href="shop.html">Prodavnica</a></li>
+            <li><a href="chatbot.html">AI Asistent</a></li>
+            <li><a href="#">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Podrška</h3>
+          <ul>
+            <li><a href="#">Često pitanja</a></li>
+            <li><a href="#">Garancija</a></li>
+            <li><a href="#">Povraćaj sredstava</a></li>
+            <li><a href="#">Reklamacije</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Kategorije</h3>
+          <ul>
+            <li><a href="shop.html">Računari</a></li>
+            <li><a href="shop.html">Komponente</a></li>
+            <li><a href="shop.html">Periferije</a></li>
+            <li><a href="shop.html">Konzole</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pratite nas</h3>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Koltech. Sva prava zadržana. | Gaming oprema i AI asistent.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
